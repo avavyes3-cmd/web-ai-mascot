@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web AI Mascot — WebGL 60fps AI 龙娘动态桌宠演示</title>
+  <link rel="stylesheet" href="/css/gpt-mascot.css">
+  <style>
+    :root {
+      --color-bg: #f8f6f3;
+      --color-surface: #ffffff;
+      --color-text: #22201e;
+      --color-muted: #6c6660;
+      --color-line: #ded8d3;
+      --color-accent: #7c5cff;
+    }
+    :root[data-theme="dark"] {
+      --color-bg: #161519;
+      --color-surface: #1f1d24;
+      --color-text: #efece8;
+      --color-muted: #a6a09a;
+      --color-line: #33303a;
+      --color-accent: #9b82ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font: 15px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .demo-layout {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 2rem;
+      align-items: start;
+    }
+    .demo-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+    }
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .demo-header h1 { margin: 0; font-size: 1.5rem; }
+    .demo-btn {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--color-line);
+      background: var(--color-surface);
+      color: var(--color-text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+    }
+    .demo-card h2 { font-size: 1.05rem; margin-top: 1.25rem; }
+    .demo-card ul { padding-left: 1.25rem; }
+    .demo-card code {
+      background: color-mix(in srgb, var(--color-line) 45%, transparent);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    @media (max-width: 900px) {
+      .demo-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-layout">
+    <main class="demo-card">
+      <div class="demo-header">
+        <h1>Web AI Mascot 演示</h1>
+        <button type="button" class="demo-btn" id="theme-toggle">切换深色 / 浅色</button>
+      </div>
+      <p>这是一个零框架依赖、基于 <strong>WebGL 60fps 网格变形</strong> 的网页 AI 动态桌宠插件，支持多部位互动、自然眨眼与视线跟随、语音反馈、OpenAI 兼容接口对话、联网检索，以及 Markdown 笔记读取与改稿提案。</p>
+
+      <h2>交互玩法</h2>
+      <ul>
+        <li><strong>光标跟随与悬停摸头</strong>：移动鼠标看她微微倾身注视；在头顶来回轻扫触发摸头反馈。</li>
+        <li><strong>多部位点击</strong>：点击龙角、翅膀、画笔、身体，或双击起跳、连续 4 次点击触发连击反应。</li>
+        <li><strong>全屏拖拽与归位</strong>：按住角色可拖到页面任意位置（带惯性摆动），点「归位」回到侧边栏。</li>
+        <li><strong>AI 对话与笔记改稿</strong>：点击「聊聊」打开抽屉，点「⚙」填入任意 OpenAI 兼容 API（OpenAI / DeepSeek / Ollama / vLLM 等），点「📎 选笔记」绑定示例笔记即可体验 AI 辅助编辑。</li>
+      </ul>
+
+      <h2>示例笔记（内存模拟）</h2>
+      <p id="note-katex"><strong>KaTeX 数学公式测试</strong>：<code>notes/Demo/KaTeX-数学公式测试.md</code></p>
+      <p id="note-markdown"><strong>Markdown 写作示例</strong>：<code>notes/Demo/Markdown-写作示例.md</code></p>
+    </main>
+
+    <aside>
+      <!-- gpt-mascot-rail -->
+      <div class="gpt-mascot-rail" data-gpt-mascot data-mood="idle" aria-label="AI 龙娘动态桌宠">
+        <div class="gpt-mascot-stage" title="按住可全屏拖动，点龙角/画笔/翅膀有不同动态反应">
+          <canvas class="gpt-mascot-canvas" width="460" height="476" aria-hidden="true"></canvas>
+          <img class="gpt-mascot-img gpt-mascot-img-idle" src="/icons/gpt-mascot/gpt-dragon-idle.png" alt="AI 龙娘动态桌宠" decoding="async" draggable="false">
+          <img class="gpt-mascot-img gpt-mascot-img-happy" src="/icons/gpt-mascot/gpt-dragon-happy.png" alt="AI 龙娘动态桌宠（开心）" decoding="async" draggable="false">
+          <img class="gpt-mascot-img gpt-mascot-img-shy" src="/icons/gpt-mascot/gpt-dragon-shy.png" alt="AI 龙娘动态桌宠（害羞）" decoding="async" draggable="false">
+        </div>
+        <div class="gpt-mascot-bubble">按住我可拖到屏幕任意角落，点龙角、画笔或翅膀试试～</div>
+        <div class="gpt-mascot-actions">
+          <button type="button" class="gpt-mascot-pill" data-gm-chat-toggle aria-expanded="false">聊聊</button>
+          <button type="button" class="gpt-mascot-pill" data-gm-random>抽一篇</button>
+          <button type="button" class="gpt-mascot-pill" data-gm-voice-toggle aria-pressed="true" title="开关看板娘语音">🔊</button>
+          <button type="button" class="gpt-mascot-pill" data-gm-dock hidden>归位</button>
+          <button type="button" class="gpt-mascot-pill" data-gm-cfg-toggle aria-expanded="false" title="配置 AI 接口">⚙</button>
+        </div>
+        <div class="gpt-mascot-drawer" hidden>
+          <div class="gpt-mascot-note-bar">
+            <button type="button" class="gpt-mascot-pill gpt-note-bind-btn" data-gm-note-toggle title="选择一篇笔记让看板娘阅读或修改">📎 选笔记</button>
+            <span class="gpt-note-bound-label" data-gm-note-label>未绑定（可说“新建笔记”）</span>
+            <button type="button" class="gpt-note-clear-btn" data-gm-note-clear hidden title="取消绑定">×</button>
+          </div>
+          <div class="gpt-note-picker" data-gm-note-picker hidden>
+            <input class="gpt-note-filter" type="text" data-gm-note-filter placeholder="筛选笔记标题或路径…" autocomplete="off">
+            <div class="gpt-note-list" data-gm-note-list></div>
+          </div>
+          <div class="gpt-mascot-log" aria-live="polite"></div>
+          <form class="gpt-mascot-form">
+            <input class="gpt-mascot-input" type="text" placeholder="问问题、读笔记或让我改笔记…" autocomplete="off">
+            <button type="submit" class="gpt-mascot-send">发送</button>
+          </form>
+          <label class="gpt-mascot-web-control" title="仅发送本轮问题中的公开检索词或链接">
+            <input type="checkbox" data-gm-web>本轮联网
+          </label>
+          <div class="gpt-mascot-settings" hidden>
+            <label>API Base URL<input type="url" data-gm-base placeholder="https://api.openai.com/v1"></label>
+            <label>模型 Model<input type="text" data-gm-model placeholder="gpt-4o-mini"></label>
+            <label>API Key（仅存本机浏览器）<input type="password" data-gm-key placeholder="sk-..."></label>
+            <div class="gpt-mascot-settings-row">
+              <span>留空则使用站内笔记检索</span>
+              <button type="button" class="gpt-mascot-pill" data-gm-save>保存</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    });
+  </script>
+  <script type="module" src="/js/gpt-mascot-client.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "web-ai-mascot",
+  "version": "1.0.0",
+  "description": "WebGL 60fps Live2D-style AI Dragon Mascot widget with Qwen3-TTS voice reactions, OpenAI-compatible chat, web search, and Markdown note editing proposals.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "inject": "node scripts/inject-mascot.mjs"
+  },
+  "keywords": [
+    "mascot",
+    "live2d",
+    "webgl",
+    "ai-companion",
+    "chatbot",
+    "cloudflare-pages",
+    "markdown-notes",
+    "kanban-musume"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

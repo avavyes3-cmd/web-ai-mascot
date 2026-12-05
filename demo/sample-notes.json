@@ -1,0 +1,18 @@
+{
+  "rows": [
+    {
+      "title": "KaTeX 数学公式测试",
+      "path": "notes/Demo/KaTeX-数学公式测试.md",
+      "summary": "演示行内公式、align 方程组与矩阵排版，可用于测试看板娘读取与润色笔记。",
+      "url": "#note-katex",
+      "content": "---\ntitle: KaTeX 数学公式测试\ndate: 2026-01-01\n---\n\n# KaTeX 数学公式测试\n\n行内欧拉公式：$e^{i\\pi} + 1 = 0$。\n\n高斯积分：\n\n$$\n\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}\n$$\n"
+    },
+    {
+      "title": "Markdown 写作示例",
+      "path": "notes/Demo/Markdown-写作示例.md",
+      "summary": "包含标题、列表、代码块与引用块的示例笔记。",
+      "url": "#note-markdown",
+      "content": "---\ntitle: Markdown 写作示例\ndate: 2026-01-02\n---\n\n# Markdown 写作示例\n\n- 支持绑定笔记后让看板娘总结或追加内容\n- 支持生成结构化修改提案卡片，人工点击「确认写入」后才生效\n"
+    }
+  ]
+}
